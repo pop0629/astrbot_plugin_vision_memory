@@ -13,7 +13,7 @@ import sys
 import tempfile
 import types
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "plugin"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ok = 0
 total = 0

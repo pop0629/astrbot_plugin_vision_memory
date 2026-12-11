@@ -93,7 +93,7 @@ query: (空)   → 返回最近 5 张
 ## 测试
 
 ```bash
-python3 tests/test_smoke.py
+python3 test_smoke.py
 ```
 
 桩掉 astrbot 运行时后真实实例化插件跑 22 项，覆盖：
