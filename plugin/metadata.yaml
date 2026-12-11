@@ -1,0 +1,6 @@
+name: astrbot_plugin_vision_memory
+display_name: 图片记忆
+desc: 图片看一次就转成文字记忆，不再挤占上下文；需要时可检索回忆。
+version: 1.0.0
+author: pop0629
+repo: https://github.com/pop0629/astrbot_plugin_vision_memory

@@ -1,0 +1,17 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用图片记忆",
+    "default": true
+  },
+  "keep_recent_turns": {
+    "type": "int",
+    "description": "历史里保留原图的消息条数（0 = 当轮结束立刻转文字）",
+    "default": 1
+  },
+  "scrub_history": {
+    "type": "bool",
+    "description": "同时清理持久化对话历史里的图片（推荐开启）",
+    "default": true
+  }
+}
