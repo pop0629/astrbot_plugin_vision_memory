@@ -171,16 +171,29 @@ class VisionMemory(Star):
     # ------------------------------------------------------------------ 会话键
     @staticmethod
     def _key_from_event(event: AstrMessageEvent) -> str:
+        """会话键：umo + 会话号。
+
+        AstrBot 的 AstrMessageEvent 没有 get_conversation_id()（只有
+        get_session_id()），所以原来那句调用每次抛异常被吞，cid 永远是空。
+        """
         umo = event.unified_msg_origin or ""
         cid = ""
-        try:
-            conv = getattr(event, "conversation", None)
-            if conv is not None:
-                cid = getattr(conv, "cid", "") or ""
-            if not cid:
-                cid = event.get_conversation_id() or ""
-        except Exception:
-            cid = ""
+        for getter in ("get_conversation_id", "get_session_id"):
+            try:
+                fn = getattr(event, getter, None)
+                if callable(fn):
+                    cid = str(fn() or "")
+                    if cid:
+                        break
+            except Exception:
+                cid = ""
+        if not cid:
+            try:
+                conv = getattr(event, "conversation", None)
+                if conv is not None:
+                    cid = str(getattr(conv, "cid", "") or "")
+            except Exception:
+                cid = ""
         return f"{umo}#{cid}"
 
     # ------------------------------------------------------------- 图片部件工具
@@ -353,7 +366,7 @@ class VisionMemory(Star):
             if self.keep_original_in_history:
                 n = self._scrub_contexts(getattr(req, "contexts", None) or [], key)
                 if n:
-                    logger.debug(f"[vision_memory] 历史中 {n} 张图已转文字")
+                    logger.info(f"[vision_memory] 历史中 {n} 张图已转文字")
 
             # 2) 本次请求尾部的历史消息（req.messages 里也可能带图）
             msgs = getattr(req, "messages", None) or []

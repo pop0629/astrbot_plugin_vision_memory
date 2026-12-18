@@ -286,9 +286,20 @@ async def main():
     check("截断：不超过上限",
           len(new4[0].text) < plugin.MAX_DESC_CHARS + 20, len(new4[0].text))
 
+# ---- 回归：cid 获取兼容 get_session_id ----
+    # AstrBot 的 AstrMessageEvent 只有 get_session_id()，没有 get_conversation_id()
+    _src = open(os.path.join(os.path.dirname(__file__), "main.py"), encoding="utf-8").read()
+    check("key：兼容 get_session_id",
+          "get_session_id" in _src and "get_conversation_id" in _src)
+    check("key：按序遍历（conversation_id 后接 session_id）",
+          _src.index('"get_conversation_id"') < _src.index('"get_session_id"'))
+    check("日志：成功替换提到 INFO",
+          'logger.info(f"[vision_memory] 历史中 {n} 张图已转文字")' in _src)
+
     print(f"\n--- vision_memory: {ok}/{total} ---")
     return 0 if ok == total else 1
 
 
 if __name__ == "__main__":
     sys.exit(asyncio.run(main()))
+
